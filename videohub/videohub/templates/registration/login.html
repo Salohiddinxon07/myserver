@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Kirish · VideoHub{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <h1>Kirish</h1>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for f in form %}<label>{{ f.label }}{{ f }}</label>{% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn">Kirish</button>
+  </form>
+  <p class="sub">Akkauntingiz yo'qmi? <a href="{% url 'signup' %}">Ro'yxatdan o'ting</a></p>
+</div>
+{% endblock %}

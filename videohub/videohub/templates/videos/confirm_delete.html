@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel narrow">
+  <h1>Videoni o'chirish</h1>
+  <p>"<b>{{ object.title }}</b>" va uning barcha fikrlari butunlay o'chiriladi. Davom etasizmi?</p>
+  <form method="post" class="row">
+    {% csrf_token %}
+    <button class="btn danger-btn">Ha, o'chirish</button>
+    <a href="{{ object.get_absolute_url }}">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}
