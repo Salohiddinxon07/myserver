@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · VideoHub{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1>{{ heading }}</h1>
+  <p class="sub">YouTube havolasini kiriting <b>yoki</b> o'z video faylingizni yuklang.</p>
+  <form method="post" enctype="multipart/form-data" class="stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for f in form %}
+    <label>{{ f.label }}{{ f }}
+      {% for e in f.errors %}<span class="err">{{ e }}</span>{% endfor %}
+    </label>
+    {% endfor %}
+    <div class="row">
+      <button class="btn">Saqlash</button>
+      <a href="{% url 'home' %}">Bekor qilish</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
